@@ -138,7 +138,7 @@
 
         grid.innerHTML += `
           <div class="card">
-            <img src="${p.img}" alt="${p.name}">
+            <img src="${p.img}" alt="${p.name}" onerror="this.src='logo.png'">
             <div class="card-body">
               <div>
                 <span class="badge">NEW DROP</span>
@@ -165,4 +165,3 @@
     }
 
     function addToCart(id){
-      const p = products.find(x => x.id === id);
