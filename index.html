@@ -1,99 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLEBE OF EVOLUTION - Streetwear</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#0a0a0a;color:#fff}
-a{text-decoration:none;color:inherit}
-.top{background:#d4af6a;color:#000;text-align:center;padding:8px;font-size:12px;font-weight:bold;letter-spacing:1px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;position:sticky;top:0;background:rgba(10,10,10,0.95);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid #222}
-
-/* Logo Styling */
-.logo{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:900;letter-spacing:2px}
-.logo span{color:#d4af6a}
-.logo img{height:42px;width:auto;object-fit:contain;display:block}
-.footer-logo{height:50px;width:auto;margin:0 auto 14px;display:block;object-fit:contain}
-
-.nav-links{display:flex;gap:18px;font-size:13px}
-.cart-btn{background:#fff;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;border:0}
-
-/* Lookbook Hero Background */
-.hero{
-  min-height:80vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  align-items:center;
-  text-align:center;
-  padding:60px 20px 55px;
-  background:
-    linear-gradient(to top, #0a0a0a 6%, rgba(10,10,10,0.75) 42%, rgba(10,10,10,0.25) 100%),
-    url('hero-bg.jpg') center 40%/cover no-repeat;
-  border-bottom:1px solid #1e1e1e;
-}
-.hero-tag{
-  background:rgba(212,175,106,0.18);
-  border:1px solid #d4af6a;
-  color:#d4af6a;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:2px;
-  padding:5px 14px;
-  border-radius:20px;
-  margin-bottom:14px;
-}
-.hero h1{font-size:50px;line-height:.95;letter-spacing:2px;text-shadow:0 4px 20px rgba(0,0,0,0.85)}
-.hero h1 span{color:#d4af6a}
-.hero p{margin:14px 0 24px;color:#eee;max-width:520px;text-shadow:0 2px 10px rgba(0,0,0,0.9)}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-block;background:#d4af6a;color:#000;padding:14px 28px;border-radius:30px;font-weight:bold}
-.btn2{display:inline-block;background:rgba(0,0,0,0.5);border:1px solid #fff;padding:14px 28px;border-radius:30px;backdrop-filter:blur(4px)}
-
-/* Filters & Product Grid */
-.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:28px 20px 20px}
-.filters button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:9px 16px;border-radius:20px;cursor:pointer;transition:.2s}
-.filters button.active{background:#d4af6a;color:#000;font-weight:bold;border-color:#d4af6a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px 20px;max-width:1100px;margin:auto}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#151515;border-radius:14px;overflow:hidden;border:1px solid #222;display:flex;flex-direction:column}
-.card img{width:100%;height:300px;object-fit:cover;object-position:center top;display:block}
-.card-body{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.badge{background:#d4af6a;color:#000;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:bold;align-self:flex-start}
-.card-body h3{font-size:15px;margin:8px 0 4px}
-.card-body p{color:#aaa;font-size:12px}
-.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.price{font-weight:bold;font-size:16px}
-.add{background:#fff;color:#000;border:0;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
-select{width:100%;padding:10px;border-radius:8px;margin-top:10px;background:#222;color:#fff;border:0}
-
-/* About & Footer */
-.about{max-width:900px;margin:40px auto;padding:0 20px;text-align:center}
-.about h2{font-size:28px;margin-bottom:10px}.about p{color:#aaa;line-height:1.6}
-footer{text-align:center;padding:30px;color:#777;font-size:12px;border-top:1px solid #222;margin-top:20px}
-
-/* Cart Drawer */
-.drawer{position:fixed;top:0;right:-100%;width:100%;max-width:380px;height:100%;background:#111;z-index:99;padding:20px;transition:.3s;overflow:auto;border-left:1px solid #333}
-.drawer.open{right:0}
-.cart-item{display:flex;gap:10px;margin:14px 0;align-items:center;justify-content:space-between}
-.cart-item-info{display:flex;gap:10px;align-items:center}
-.cart-item img{width:60px;height:75px;object-fit:cover;object-position:top;border-radius:8px}
-.x{background:#333;color:#fff;border:0;padding:4px 8px;border-radius:50%;cursor:pointer}
-.checkout{width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
-.close{float:right;background:#222;color:#fff;border:0;padding:8px 12px;border-radius:50%;cursor:pointer}
-
-@media(max-width:540px){
-  .logo{font-size:14px;letter-spacing:1px}
-  .logo img{height:34px}
-  .nav-links{display:none}
-  .hero h1{font-size:38px}
-  .hero{min-height:72vh}
-  .card img{height:230px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLEBE OF EVOLUTION - Streetwear</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    body{background:#0a0a0a;color:#fff}
+    a{text-decoration:none;color:inherit}
+    .top{background:#d4af6a;color:#000;text-align:center;padding:8px;font-size:12px;font-weight:bold;letter-spacing:1px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;position:sticky;top:0;background:#0a0a0a;z-index:10;border-bottom:1px solid #222}
+    .logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;letter-spacing:1px}
+    .logo img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid #d4af6a}
+    .logo span{color:#d4af6a}
+    nav div{display:flex;gap:18px;font-size:13px;align-items:center}
+    .cart-btn{background:#fff;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;border:0}
+    .hero{text-align:center;padding:50px 20px;background:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.78)),url('hero-bg.jpg') center/cover}
+    .hero-logo{width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid #d4af6a;margin-bottom:14px;background:#000}
+    .hero h1{font-size:48px;line-height:.95;letter-spacing:2px}.hero h1 span{color:#d4af6a}
+    .hero p{margin:14px 0 22px;color:#ddd}
+    .btn{display:inline-block;background:#d4af6a;color:#000;padding:14px 26px;border-radius:30px;font-weight:bold}
+    .btn2{display:inline-block;border:1px solid #fff;padding:14px 26px;border-radius:30px;margin-left:10px}
+    .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:20px}
+    .filters button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:9px 16px;border-radius:20px;cursor:pointer}
+    .filters button.active{background:#d4af6a;color:#000;font-weight:bold}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px 20px;max-width:1100px;margin:auto}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .card{background:#151515;border-radius:14px;overflow:hidden;border:1px solid #222;display:flex;flex-direction:column}
+    .card img{width:100%;height:280px;object-fit:cover;object-position:top center;display:block;background:#1f1f1f}
+    .card-body{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .badge{background:#d4af6a;color:#000;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:bold;align-self:flex-start}
+    .card-body h3{font-size:15px;margin:8px 0 4px}
+    .card-body p{color:#aaa;font-size:12px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .price{font-weight:bold;font-size:16px}
+    .add{background:#fff;color:#000;border:0;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer}
+    select{width:100%;padding:10px;border-radius:8px;margin-top:10px;background:#222;color:#fff;border:0}
+    .about{max-width:900px;margin:30px auto;padding:0 20px;text-align:center}
+    .about h2{font-size:28px;margin-bottom:10px}.about p{color:#aaa;line-height:1.6}
+    .about-logo{width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #d4af6a;margin-bottom:10px}
+    footer{text-align:center;padding:30px;color:#777;font-size:12px;border-top:1px solid #222;margin-top:20px}
+    .footer-logo{width:60px;height:60px;object-fit:cover;border-radius:50%;border:2px solid #d4af6a;margin-bottom:10px}
+    .drawer{position:fixed;top:0;right:-100%;width:100%;max-width:380px;height:100%;background:#111;z-index:99;padding:20px;transition:.3s;overflow:auto;border-left:1px solid #333}
+    .drawer.open{right:0}
+    .cart-item{display:flex;gap:10px;margin:14px 0;align-items:center}
+    .cart-item img{width:60px;height:70px;object-fit:cover;object-position:top center;border-radius:8px}
+    .x{background:#333;color:#fff;border:0;padding:4px 8px;border-radius:50%;cursor:pointer}
+    .checkout{width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
+    .close{float:right;background:#222;color:#fff;border:0;padding:8px 12px;border-radius:50%;cursor:pointer}
+  </style>
 </head>
+
 <body>
 
 <div class="top">FREE DELIVERY OVER R500 • NEW DROP OUT NOW</div>
