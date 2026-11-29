@@ -51,225 +51,83 @@
     .close{float:right;background:#222;color:#fff;border:0;padding:8px 12px;border-radius:50%;cursor:pointer}
   </style>
 </head>
-
 <body>
-
-<div class="top">FREE DELIVERY OVER R500 • NEW DROP OUT NOW</div>
-
-<nav>
-  <a href="#" class="logo">
-    <img src="logo.png" alt="Plebe of Evolution Logo">
-    <div>PLEBE <span>OF EVOLUTION</span></div>
-  </a>
-  <div class="nav-links"><a href="#shop">Shop</a><a href="#about">About</a></div>
-  <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</button>
-</nav>
-
-<div class="hero">
-  <span class="hero-tag">LOOKBOOK • COLLECTION 01</span>
-  <h1>PLEBE<br><span>OF EVOLUTION</span></h1>
-  <p>Not just clothes. A movement. Born from the streets, built for evolution.</p>
-  <div class="hero-btns">
+  <div class="top">FREE DELIVERY OVER R500 • NEW DROP OUT NOW</div>
+  <nav>
+    <a href="#" class="logo"><img src="logo.png" alt="PLEBE OF EVOLUTION Logo"> PLEBE <span>OF EVOLUTION</span></a>
+    <div><a href="#shop">Shop</a><a href="#about">About</a></div>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</button>
+  </nav>
+  <div class="hero">
+    <img src="logo.png" alt="PLEBE OF EVOLUTION" class="hero-logo">
+    <h1>PLEBE<br><span>OF EVOLUTION</span></h1>
+    <p>Not just clothes. A movement. Born from the streets, built for evolution.</p>
     <a class="btn" href="#shop">SHOP THE DROP ↓</a>
-    <a class="btn2" href="#about">Our Story</a>
+    <a class="btn2" href="https://instagram.com" target="_blank">📸 Follow on Instagram</a>
   </div>
-</div>
-
-<div class="filters" id="shop">
-  <button class="active" onclick="filter('all',this)">All</button>
-  <button onclick="filter('hoodie',this)">Hoodies & Sweats</button>
-  <button onclick="filter('tee',this)">T-Shirts</button>
-  <button onclick="filter('shorts',this)">Shorts</button>
-  <button onclick="filter('headwear',this)">Headwear</button>
-</div>
-
-<div class="grid" id="grid"></div>
-
-<div class="about" id="about">
-  <h2>ABOUT PLEBE OF EVOLUTION</h2>
-  <p>Plebe of Evolution is for the ones who started from nothing and evolved into something. Every piece is designed for comfort, confidence and street culture. Limited drops. No restocks. When it's gone, it's gone.</p>
-  <br>
-  <p><b style="color:#d4af6a">📍 Location:</b> South Africa &nbsp; | &nbsp; <b style="color:#d4af6a">📱 WhatsApp:</b> 079 166 0032 &nbsp; | &nbsp; <b style="color:#d4af6a">📸 Instagram:</b> @plebeofevolution</p>
-</div>
-
-<footer>
-  <img src="logo.png" alt="Plebe of Evolution" class="footer-logo">
-  © 2026 PLEBE OF EVOLUTION • All Rights Reserved
-</footer>
-
-<div class="drawer" id="drawer">
-  <button class="close" onclick="toggleCart()">✕</button>
-  <h2>Your Cart</h2>
-  <div id="cartItems"></div>
-  <hr style="border-color:#333;margin:12px 0">
-  <p><b>Total: R<span id="total">0</span></b></p>
-  <input id="custName" placeholder="Your Name" style="width:100%;padding:12px;border-radius:8px;margin-top:10px;border:0;background:#222;color:#fff">
-  <button class="checkout" onclick="checkout()">Checkout on WhatsApp 💬</button>
-  <p style="font-size:12px;color:#aaa;margin-top:10px;text-align:center">We will confirm size, delivery & payment on WhatsApp.</p>
-</div>
-
-<script>
-const products = [
-  {id:1, name:"'Fashion Tried To Play Me' Tee", cat:"tee", price:320, img:"tee-fashion-play.jpg", desc:"Oversized • Crisp White • Back Print"},
-  {id:2, name:"Evolution Script Tee (Red)", cat:"tee", price:300, img:"tee-red.jpg", desc:"Heavyweight • Crimson Red • Circular Back"},
-  {id:3, name:"Evolution Script Tee (Olive)", cat:"tee", price:300, img:"tee-olive.jpg", desc:"Oversized Fit • Earth Olive"},
-  {id:4, name:"Evolution Script Tee (Black)", cat:"tee", price:300, img:"tee-black.jpg", desc:"100% Cotton • Jet Black • Sleeve Emblem"},
-  {id:5, name:"Evolution Back-Graphic Tee", cat:"tee", price:320, img:"tee-white-graphic.jpg", desc:"Limited Drop • White • Art Print"},
-  {id:6, name:"Evolution Orange Hoodie", cat:"hoodie", price:550, img:"hoodie-orange.jpg", desc:"Heavy Fleece • Sunset Orange"},
-  {id:7, name:"Plebe Essential Crewneck", cat:"hoodie", price:500, img:"hoodie-orange.jpg", desc:"Boxy Fit • Jet Black"},
-  {id:8, name:"Plebe Script Sweatshorts", cat:"shorts", price:350, img:"shorts-black-script.jpg", desc:"Relaxed Fit • Black • Thigh Print"},
-  {id:9, name:"Raw-Hem Denim Shorts", cat:"shorts", price:420, img:"shorts-raw-denim.jpg", desc:"Distressed Finish • Washed Grey"},
-  {id:10, name:"Plebe Embroidered Beanie", cat:"headwear", price:180, img:"tee-black.jpg", desc:"One Size • White / Black"}
-];
-
-let cart = [];
-let currentFilter = 'all';
-
-function render() {
-  const grid = document.getElementById('grid');
-  grid.innerHTML = '';
-  products.filter(p => currentFilter === 'all' || p.cat === currentFilter).forEach(p => {
-    const sizeOptions = p.cat === 'headwear'
-      ? `<option>One Size</option>`
-      : `<option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>`;
-
-    grid.innerHTML += `
-      <div class="card">
-        <img src="${p.img}" alt="${p.name}">
-        <div class="card-body">
-          <div>
-            <span class="badge">NEW DROP</span>
-            <h3>${p.name}</h3>
-            <p>${p.desc}</p>
-          </div>
-          <div>
-            <select id="size-${p.id}">${sizeOptions}</select>
-            <div class="price-row">
-              <span class="price">R${p.price}</span>
-              <button class="add" onclick="addToCart(${p.id})">+ Add</button>
-            </div>
-          </div>
-        </div>
-      </div>`;
-  });
-}
-
-function filter(cat, btn) {
-  currentFilter = cat;
-  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  render();
-}
-  {id:6, name:"Evolution Orange Hoodie", cat:"hoodie", price:550, img:"hoodie-orange.jpg", desc:"Heavy Fleece • Sunset Orange"},
-  {id:7, name:"Plebe Essential Crewneck", cat:"hoodie", price:500, img:"hoodie-orange.jpg", desc:"Boxy Fit • Jet Black"},
-  {id:8, name:"Plebe Script Sweatshorts", cat:"shorts", price:350, img:"shorts-black-script.jpg", desc:"Relaxed Fit • Black • Thigh Print"},
-  {id:9, name:"Raw-Hem Denim Shorts", cat:"shorts", price:420, img:"shorts-raw-denim.jpg", desc:"Distressed Finish • Washed Grey"},
-  {id:10, name:"Plebe Embroidered Beanie", cat:"headwear", price:180, img:"tee-black.jpg", desc:"One Size • White / Black"}
-];
-
-let cart = [];
-let currentFilter = 'all';
-
-function render() {
-  const grid = document.getElementById('grid');
-  grid.innerHTML = '';
-  products.filter(p => currentFilter === 'all' || p.cat === currentFilter).forEach(p => {
-    const sizeOptions = p.cat === 'headwear'
-      ? `<option>One Size</option>`
-      : `<option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>`;
-
-    grid.innerHTML += `
-      <div class="card">
-        <img src="${p.img}" alt="${p.name}">
-        <div class="card-body">
-          <div>
-            <span class="badge">NEW DROP</span>
-            <h3>${p.name}</h3>
-            <p>${p.desc}</p>
-          </div>
-          <div>
-            <select id="size-${p.id}">${sizeOptions}</select>
-            <div class="price-row">
-              <span class="price">R${p.price}</span>
-              <button class="add" onclick="addToCart(${p.id})">+ Add</button>
-            </div>
-          </div>
-        </div>
-      </div>`;
-  });
-}
-
-function filter(cat, btn) {
-  currentFilter = cat;
-  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  render();
-}
-
-function toggleCart(forceOpen) {
-  const drawer = document.getElementById('drawer');
-  if (forceOpen === true) {
-    drawer.classList.add('open');
-  } else {
-    drawer.classList.toggle('open');
-  }
-}
-
-function addToCart(id) {
-  const p = products.find(x => x.id === id);
-  const size = document.getElementById('size-' + id).value;
-  cart.push({...p, size});
-  updateCart();
-  toggleCart(true);
-}
-
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  updateCart();
-}
-
-function updateCart() {
-  document.getElementById('count').innerText = cart.length;
-  let total = 0;
-  let html = '';
-  cart.forEach((item, i) => {
-    total += item.price;
-    html += `
-      <div class="cart-item">
-        <div class="cart-item-info">
-          <img src="${item.img}" alt="${item.name}">
-          <div>
-            <h4 style="font-size:14px">${item.name}</h4>
-            <p style="font-size:12px;color:#aaa">Size: ${item.size} • R${item.price}</p>
-          </div>
-        </div>
-        <button class="x" onclick="removeFromCart(${i})">✕</button>
-      </div>`;
-  });
-  document.getElementById('cartItems').innerHTML = html || '<p style="color:#777;margin-top:20px">Your cart is empty.</p>';
-  document.getElementById('total').innerText = total;
-}
-
-function checkout() {
-  if (cart.length === 0) {
-    alert("Your cart is empty!");
-    return;
-  }
-  const name = document.getElementById('custName').value.trim() || "Customer";
-  let msg = `Hi Plebe of Evolution! My name is ${name}. I'd like to order:\n\n`;
-  let total = 0;
-  cart.forEach((item, i) => {
-    msg += `${i + 1}. ${item.name} (Size: ${item.size}) - R${item.price}\n`;
-    total += item.price;
-  });
-  msg += `\nTotal: R${total}`;
-  const phone = "27791660032";
-  window.open(`https://wa.me{phone}?text=${encodeURIComponent(msg)}`, '_blank');
-}
-
-render();
-updateCart();
-</script>
+  <div class="filters" id="shop">
+    <button class="active" onclick="filter('all',this)">All</button>
+    <button onclick="filter('tee',this)">T-Shirts</button>
+    <button onclick="filter('shorts',this)">Shorts &amp; Bottoms</button>
+    <button onclick="filter('headwear',this)">Caps &amp; Beanies</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="about" id="about">
+    <img src="logo.png" alt="PLEBE OF EVOLUTION" class="about-logo">
+    <h2>ABOUT PLEBE OF EVOLUTION</h2>
+    <p>Plebe of Evolution is for the ones who started from nothing and evolved into something. Every piece is designed for comfort, confidence and street culture. Limited drops. No restocks. When it's gone, it's gone.</p>
+    <br><p><b style="color:#d4af6a">📍 Location:</b> South Africa &nbsp; | &nbsp; <b style="color:#d4af6a">📱 WhatsApp:</b> +27 78 575 7942 &nbsp; | &nbsp; <b style="color:#d4af6a">📸 Instagram:</b> @plebeofevolution</p>
+  </div>
+  <footer><img src="logo.png" alt="Logo" class="footer-logo"><br>© 2026 PLEBE OF EVOLUTION • All Rights Reserved</footer>
+  <div class="drawer" id="drawer">
+    <button class="close" onclick="toggleCart()">✕</button>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <hr style="border-color:#333;margin:12px 0">
+    <p><b>Total: R<span id="total">0</span></b></p>
+    <input id="custName" placeholder="Your Name" style="width:100%;padding:12px;border-radius:8px;margin-top:10px;border:0">
+    <button class="checkout" onclick="checkout()">Checkout on WhatsApp 💬</button>
+  </div>
+  <script>
+    const products=[
+      {id:1,name:"'Fashion Tried to Play Me' Tee",cat:"tee",price:280,img:"tee-white-back.jpg",desc:"Heavyweight Boxy Fit • White"},
+      {id:2,name:"Spiral Back-Print Oversized Tee",cat:"tee",price:280,img:"tee-red-back.jpg",desc:"Signature Puff/Screen Print • Red"},
+      {id:3,name:"Plebe Essential Script Tee",cat:"tee",price:250,img:"tee-olive.jpg",desc:"Chest & Sleeve Crest • Olive Green"},
+      {id:4,name:"Plebe Noir Script Tee",cat:"tee",price:250,img:"tee-black.jpg",desc:"100% Cotton Boxy Fit • Black"},
+      {id:5,name:"Contrast-Stitch Denim Jorts",cat:"shorts",price:420,img:"shorts-black-stitch.jpg",desc:"Baggy Fit • Washed Black"},
+      {id:6,name:"Raw-Hem Vintage Wash Jorts",cat:"shorts",price:450,img:"shorts-denim-raw.jpg",desc:"Distressed Hem • Acid Grey"},
+      {id:7,name:"Plebe Fleece Sweat Shorts",cat:"shorts",price:320,img:"shorts-fleece.jpg",desc:"Embroidered Script • Jet Black"},
+      {id:8,name:"Plebe Utility Cadet Cap",cat:"headwear",price:180,img:"cap-olive.jpg",desc:"Side Crest & Rivets • Olive / Black"},
+      {id:9,name:"Plebe Script Knit Beanie",cat:"headwear",price:160,img:"beanie-white.jpg",desc:"Embroidered Cuff • Crisp White"}
+    ];
+    let cart=[],currentFilter='all';
+    function render(){
+      const grid=document.getElementById('grid');grid.innerHTML='';
+      products.filter(p=>currentFilter==='all'||p.cat===currentFilter).forEach(p=>{
+        const s=p.cat==='headwear'?'<option>One Size</option>':'<option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>';
+        grid.innerHTML+=`<div class="card"><img src="${p.img}" onerror="this.src='logo.png'"><div class="card-body"><div><span class="badge">NEW DROP</span><h3>${p.name}</h3><p>${p.desc}</p></div><div><select id="size-${p.id}">${s}</select><div class="price-row"><span class="price">R${p.price}</span><button class="add" onclick="addToCart(${p.id})">+ Add</button></div></div></div></div>`;
+      });
+    }
+    function filter(cat,btn){currentFilter=cat;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+    function addToCart(id){const p=products.find(x=>x.id===id);const size=document.getElementById('size-'+id).value;cart.push({...p,size});updateCart();toggleCart(true);}
+    function updateCart(){
+      document.getElementById('count').innerText=cart.length;let total=0,html='';
+      cart.forEach((item,i)=>{total+=item.price;html+=`<div class="cart-item"><img src="${item.img}" onerror="this.src='logo.png'"><div style="flex:1"><b>${item.name}</b><br><small>Size: ${item.size} • R${item.price}</small></div><button class="x" onclick="removeItem(${i})">✕</button></div>`;});
+      if(cart.length===0)html='<p style="color:#aaa;margin-top:20px">Your cart is empty. Add something 🔥</p>';
+      document.getElementById('cartItems').innerHTML=html;document.getElementById('total').innerText=total;
+    }
+    function removeItem(i){cart.splice(i,1);updateCart();}
+    function toggleCart(open){const d=document.getElementById('drawer');if(open)d.classList.add('open');else d.classList.toggle('open');}
+    function checkout(){
+      if(cart.length===0){alert('Cart is empty');return;}
+      const name=document.getElementById('custName').value||'Customer';
+      let msg=`Hi PLEBE OF EVOLUTION! I want to order:\n\n`;
+      cart.forEach(c=>{msg+=`• ${c.name} - Size ${c.size} - R${c.price}\n`;});
+      msg+=`\nTotal: R${document.getElementById('total').innerText}\nName: ${name}\nPlease confirm delivery.`;
+      window.open('https://wa.me');
+    }
+    render();updateCart();
+  </script>
 </body>
 </html>
 
